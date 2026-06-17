@@ -42,7 +42,6 @@ class User(db.Model):
             "data_rejestracji": self.data_rejestracji.isoformat(),
         }
 
-# Tabela pośrednia rezerwacja <-> usługi (wiele-do-wielu)
 rezerwacja_uslugi = db.Table(
     "rezerwacja_uslugi",
     db.Column("rezerwacja_id", db.Integer, db.ForeignKey("rezerwacje.id"), primary_key=True),

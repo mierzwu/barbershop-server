@@ -3,7 +3,7 @@ from flask_cors import CORS
 from flask_jwt_extended import JWTManager
 from config import Config
 from models import db
-from routes import barbers_bp, services_bp, reservations_bp, public_bp, availability_bp
+from routes import barbers_bp, services_bp, reservations_bp, availability_bp
 from routes.auth import auth_bp
 
 
@@ -16,7 +16,6 @@ def create_app():
     JWTManager(app)
 
     app.register_blueprint(auth_bp)
-    app.register_blueprint(public_bp)
     app.register_blueprint(availability_bp)
     app.register_blueprint(barbers_bp)
     app.register_blueprint(services_bp)
